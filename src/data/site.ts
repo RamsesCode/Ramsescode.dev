@@ -6,13 +6,10 @@ export const site = {
   description:
     "Ramses Sanchez — Full Stack Software Engineer. Building useful, polished software experiences.",
   url: "https://ramsescode.dev",
-  email: null as string | null,
   resume: {
     path: "/documents/Ramses_Sanchez_Resume.pdf",
     available: true,
   },
-  /** Set a local path after the final social-preview artwork is supplied. */
-  openGraphImage: null as string | null,
 };
 
 export const socialProfiles: readonly SocialProfile[] = [
@@ -28,5 +25,6 @@ export const navigation = [
   { href: "#about", label: "about()" },
   { href: "#projects", label: "projects()" },
   { href: "#experience", label: "experience()" },
+  { href: "#resume", label: "resume()" },
   { href: "#contact", label: "contact()" },
 ] as const;

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { AudioLines, Braces, ListOrdered, MapPin } from "lucide-react";
+import { AudioLines, MapPin } from "lucide-react";
 import type { Project } from "@/types/portfolio";
 
 /** Abstract concept placeholders; these are not screenshots of the real products. */
@@ -30,7 +30,7 @@ export function ProjectVisual({ project }: { project: Project }) {
             <span />
           </div>
           <div className="project-concept-label">
-            <MapPin size={11} /> Discover what’s around you
+            <MapPin size={11} /> Music near you
           </div>
           <div className="music-mark">
             <AudioLines size={34} strokeWidth={1.2} />
@@ -47,42 +47,31 @@ export function ProjectVisual({ project }: { project: Project }) {
           </div>
         </>
       )}
-      {project.visual === "poll" && (
-        <>
-          <div className="poll-concept">
-            <div className="poll-concept-header">
-              <ListOrdered size={16} />
-              <span>Make every preference count.</span>
-            </div>
-            <div className="poll-option">
-              <span>01</span>
-              <span className="poll-bar poll-bar--first" />
-              <span className="poll-check">✓</span>
-            </div>
-            <div className="poll-option">
-              <span>02</span>
-              <span className="poll-bar poll-bar--second" />
-            </div>
-            <div className="poll-option">
-              <span>03</span>
-              <span className="poll-bar poll-bar--third" />
-            </div>
-          </div>
-          <span className="poll-wordmark">
-            InstaPoll<span>↗</span>
+      {project.visual === "captions" && (
+        <div className="captions-concept">
+          <span className="caption-line">Live captions for every speaker.</span>
+          <span className="caption-line caption-line--live">
+            Captions appear as you speak.
           </span>
-        </>
-      )}
-      {project.visual === "future" && (
-        <div className="future-concept">
-          <Braces size={44} strokeWidth={1} />
-          <span>something.next()</span>
-          <span className="future-cursor" />
+          <span className="caption-line caption-line--muted">
+            Subtítulos en tiempo real.
+          </span>
         </div>
       )}
-      <span className="visual-placeholder-label">
-        {project.visual === "future" ? "PROJECT PLACEHOLDER" : "CONCEPT PLACEHOLDER"}
-      </span>
+      {project.visual === "safety" && (
+        <div className="safety-concept">
+          <span className="safety-ring safety-ring--outer" />
+          <span className="safety-ring safety-ring--inner" />
+          <span className="safety-core">Trusted contacts, one tap away.</span>
+        </div>
+      )}
+      {project.visual === "portfolio" && (
+        <div className="portfolio-concept">
+          <span className="portfolio-wordmark">&gt;&gt; RamsesCode.dev</span>
+          <span className="portfolio-meta">next.js · react · gsap</span>
+        </div>
+      )}
+      <span className="visual-placeholder-label">CONCEPT PLACEHOLDER</span>
     </div>
   );
 }

@@ -24,7 +24,7 @@ const lines: readonly ReactNode[] = [
   <>
     {"  "}
     <span className={styles.property}>passion</span>:{" "}
-    <span className={styles.string}>"Building useful software"</span>
+    <span className={styles.string}>"Clear, reliable software"</span>
   </>,
   <>{"};"}</>,
 ];

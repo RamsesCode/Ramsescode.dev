@@ -30,12 +30,12 @@ Open [http://localhost:3000](http://localhost:3000).
 src/
   app/                       # App Router page, root layout, metadata, robots, sitemap
   components/
-    navigation/              # Direction-aware fixed header, mobile menu, resume action
+    navigation/              # Floating pill header and ⌘K command palette
     hero/                    # Independent hero media and HTML content layers
     animations/              # Server-rendered typing text and scoped client controllers
     sections/                # Server-rendered homepage composition
     projects/                # Featured projects, cards, concept media
-    experience/              # Data-driven experience timeline
+    experience/              # Editorial experience cards, impact metrics, entry reveals
     about/                   # Introduction and guiding principles
     skills/                  # Technologies section
     contact/                 # Contact actions; future form integration point
@@ -62,7 +62,7 @@ public/
   media/                     # Other future media assets
 ```
 
-The page, layout, hero, and content sections are Server Components. The navigation, background video controller, and scoped typing controller use small client boundaries. `TypingText` itself is server rendered. The earlier code-to-copy GSAP scene remains in the source, unmounted until storytelling work resumes. There is no database, authentication, application API, contact backend, or Three.js. Data is local and the homepage is prerendered.
+The page, layout, hero, and content sections are Server Components. The navigation, background video controller, scoped typing controller, and `ExperienceEntries` reveal wrapper, `ScrollReveal`, and `ProjectGrid` use small client boundaries. `TypingText` and the experience card content are server rendered. The earlier code-to-copy GSAP scene remains in the source, unmounted until storytelling work resumes. There is no database, authentication, application API, contact backend, or Three.js. Data is local and the homepage is prerendered.
 
 The runtime dependencies are Next.js, React / React DOM, GSAP, the official `@gsap/react` integration, and tree-shaken Lucide icons. Development dependencies provide TypeScript, React / Node types, ESLint with Next.js rules, and Prettier. The lockfile records exact installed versions. System fonts avoid network font requests; replace the font tokens or use `next/font/local` when typography is selected.
 
@@ -78,15 +78,15 @@ TypeScript is pinned to 6.0.3, which is supported by the current TypeScript ESLi
 - **Color, typography, spacing tokens:** `src/styles/tokens.css`
 - **Homepage section order:** `src/components/sections/home-sections.tsx`
 
-Local Beats is identified as a location-based music discovery application; InstaPoll is a ranked-choice polling application. Their visuals are labeled **concept placeholders**, not real screenshots. Technology arrays and URLs are intentionally empty until verified. The third card and employment history are explicit placeholders. The technologies section currently describes this website’s actual stack rather than claiming unverified personal experience.
+The featured projects are Local Beats (frontend lead, team project), Safe Circle (project lead, team project), Speakeasy (solo project, built at SBU Hacks), and this portfolio. Until screenshots are available, each card uses a concept illustration labeled as a placeholder and a short `snippet` copied from the project's source. Each project's `role` field states your part. Speakeasy has no live link because its demo returned 404.
 
 Projects support title, description, technologies, GitHub/live URLs, optimized images, featured status, and an optional case-study link. Add real content and set `status: "published"` to remove the pending label. Case-study routes are not generated automatically: create the route before supplying its link. Images use `next/image`, responsive `sizes`, and lazy loading outside the hero.
 
-Experience supports company, role, ISO month dates, description, technologies, and highlights. A known `startDate` with `endDate: null` displays “Present”; both null means unpublished. Replace the placeholder record with verified history.
+Experience contains three published entries: WeSuap, Mixed Reality Cane, and Supermarketing LLC. The typed data supports company, role, ISO month dates, description, technologies, highlights, optional `impact` (value, label, and context), and `emphasis: "featured" | "compact"`. WeSuap is the featured entry with a 143% bookings metric; Mixed Reality Cane shows its expansion from 1 to 7 languages; the earlier IT support role uses a more compact layout. Card styling lives in `src/components/experience/experience.module.css`. A known `startDate` with `endDate: null` displays “Present”; unknown dates can remain unpublished without hiding the role.
 
 ## Contact, profiles, and resume
 
-`socialProfiles` in `src/data/site.ts` is the single source of truth for the official GitHub and LinkedIn URLs. The hero, footer, and contact section all use the shared `SocialLinks` component, with accessible owner labels and new-tab links using `rel="noopener noreferrer"`. Email remains unavailable until `site.email` is set, which automatically enables the `mailto:` action.
+`socialProfiles` in `src/data/site.ts` is the single source of truth for the official GitHub and LinkedIn URLs. The hero, footer, and contact section all use the shared `SocialLinks` component, with accessible owner labels and new-tab links using `rel="noopener noreferrer"`. Visitors contact you through a form in the contact section, protected by Cloudflare Turnstile. The server action verifies each Turnstile token before sending. Its server action sends messages with Resend, and the destination address lives only in the `CONTACT_TO_EMAIL` environment variable, so it never appears in the page source.
 
 The current resume is served from:
 
@@ -110,7 +110,9 @@ The current hero plays `public/videos/hero_loop_1.mp4` as a muted, inline, conti
 
 The hero has at least viewport height. Short viewports may scroll naturally so content remains readable. Mobile uses a tighter background crop and a stacked metadata row. The background loops natively and the hero copy types in together over 1.7 seconds. No parallax, pinning, or scroll-story animation is added. The existing proof scene is no longer mounted on the homepage; the scroll indicator leads directly to projects.
 
-`useAutoHideHeader` listens to scroll events passively and updates direction at most once per animation frame. The header stays visible near the top, hides on downward scrolling, and returns on even a small upward movement. Focus inside the header or an open mobile menu keeps it visible. Listeners and pending frames are cleaned up on unmount. CSS disables the slide transition for reduced motion.
+`useAutoHideHeader` listens to scroll events passively and updates direction at most once per animation frame. The floating pill header stays visible near the top, condenses once the page scrolls, hides on downward scrolling, and returns on even a small upward movement. Focus inside the header or an open command palette keeps it visible. Listeners and pending frames are cleaned up on unmount. CSS disables the transitions for reduced motion.
+
+The command palette (`src/components/navigation/command-palette.tsx`) opens with ⌘K / Ctrl+K or the terminal button, which is also the mobile menu. It uses a native `<dialog>` for Escape handling, focus containment, and focus return, lists `goto section()` and `open resume.pdf / github / linkedin` commands with a filter input and arrow-key navigation, and types the commands in with a CSS `steps()` animation that reduced motion disables.
 
 See [hero implementation notes](docs/hero-implementation.md) for the exact file list, image provenance, and full background-edit prompt.
 
@@ -120,7 +122,7 @@ Future photographs go in `public/images/portraits/`; replace the hero source in 
 
 `TypingText` (`src/components/animations/typing-text.tsx`) wraps plain text in words that reserve their full width from the first render. `src/lib/animation/typing.ts` measures grapheme boundaries with DOM Ranges and changes only each word's clipping mask. Letters appear and disappear in order; text content, surrounding geometry, and React state stay stable. Completed words remove their clipping so shadows and italic overhang remain intact. The complete semantic text remains available to assistive technology throughout, without live-region announcements.
 
-One `TypingAnimations` controller is mounted inside `main`. Existing containers opt in with `data-typing-group="hero"` or `data-typing-group="scroll"`; nested groups own their own text. All ten hero phrases start together and finish in 1.7 seconds. Shared section headings and the main project, experience, about, technology, and contact copy use the same masks with ScrollTrigger. The reveal starts at `top 90%` and completes over 18% of the viewport height, capped at 160 pixels, with a 0.15-second scrub. Scrolling upward reverses the same timeline, so text deletes and can type again. Navbar, footer, buttons, social links, and the developer code panel are excluded.
+One `TypingAnimations` controller is mounted inside `main`. Existing containers opt in with `data-typing-group="hero"` or `data-typing-group="scroll"`; nested groups own their own text. All ten hero phrases start together and finish in 1.7 seconds. Shared section headings, including Experience, and the main project, about, technology, and contact copy use the same masks with ScrollTrigger. The reveal starts at `top 90%` and completes over 18% of the viewport height, capped at 160 pixels, with a 0.15-second scrub. Scrolling upward reverses the same timeline, so text deletes and can type again. Navbar, footer, buttons, social links, and the developer code panel are excluded.
 
 Reduced motion skips the typing timelines and immediately exposes all text. A `noscript` override also exposes everything without JavaScript. Resize/ScrollTrigger refresh remeasures glyph boundaries. Cleanup removes each controller's timelines, triggers, refresh listener, data markers, and manually written masks. No per-character React updates, timers, or additional dependencies are used.
 
@@ -132,6 +134,8 @@ Reduced motion skips the typing timelines and immediately exposes all text. A `n
 4. Reduced motion skips the animation entirely and shows the semantic content.
 5. `useGSAP` and `matchMedia.revert()` clean up timelines, inline styles, ScrollTriggers, and optional pins on unmount, preference changes, and hot reloads.
 
+`ExperienceEntries` uses the same `useScrollScene` hook for a restrained, one-time opacity and vertical reveal as each card enters the viewport. Stationary card wrappers act as triggers while their inner surfaces move. The section heading retains its existing reversible typing behavior; the card text uses full semantic content so roles and accomplishments remain quick to scan. Reduced motion skips the card reveals, and the shared hook cleans up their animations and triggers. Without JavaScript, all experience content remains visible.
+
 `createScrollTimeline` exposes start/end, scrub, and optional pin settings. Pinning is opt-in; the proof scene is deliberately unpinned so the prototype keeps normal scrolling. For a future pinned scene, pin its wrapper and animate children. Define builders at module scope or memoize them with `useCallback` so renders do not restart a timeline. For async callbacks or interactive animations, use `contextSafe` and explicitly clean up events, animation frames, and media resources. Never call global `ScrollTrigger.killAll()` from an individual scene.
 
 The reusable proof scene (currently not mounted) transitions `build({ for: "people" });` into “I build software people can actually use.” Only transforms and opacity animate. The decorative code is hidden from assistive technology; the final sentence is semantic HTML and remains visible without JavaScript or with reduced motion. No scroll hijacking or extra scrolling library is used.
@@ -139,12 +143,12 @@ The reusable proof scene (currently not mounted) transitions `build({ for: "peop
 ## Accessibility, performance, and metadata
 
 - Semantic sections, one primary heading, visible focus states, and a skip link.
-- Mobile navigation supports keyboard operation, Escape, focus leaving the menu, and outside-click dismissal.
+- The command palette supports keyboard operation (⌘K / Ctrl+K, arrows, Enter, Escape) and outside-click dismissal, on desktop and mobile.
 - Native document scrolling and a comprehensive reduced-motion fallback.
 - Static/server-rendered content; no client wrapper around the full application.
 - Responsive project images are supported but no large placeholder assets ship.
 - Next.js [metadata APIs](https://nextjs.org/docs/app/api-reference/functions/generate-metadata) define title, description, author, canonical URL, Open Graph, and social card fields.
-- No final Open Graph image is invented. Set `site.openGraphImage` to a real local asset when artwork is ready.
+- `src/app/opengraph-image.tsx` generates the share image (1200 × 630) at build time, and `src/app/icon.tsx` and `src/app/apple-icon.tsx` generate the favicon and touch icon. Edit those files to change the artwork; no image files are required.
 - `robots.ts` and `sitemap.ts` use the configured production domain. Review indexing settings before deploying an unfinished preview.
 - The footer year is generated during prerender/build. Rebuild at the year boundary to refresh a static deployment.
 
@@ -153,3 +157,12 @@ The reusable proof scene (currently not mounted) transitions `build({ for: "peop
 Run `npm run check` and `npm run build` before shipping. For manual QA, check narrow mobile and desktop widths, keyboard navigation, social links and resume() opening in new tabs, and the navbar hiding downward/reappearing upward. Confirm that the resume PDF loads without scrolling the portfolio. Check the hero types in under two seconds, section copy types/deletes/types on down/up/down scrolling, and wrapping stays stable. Toggle the OS reduced-motion preference and confirm all text appears immediately and the navbar slide transition is disabled.
 
 This is a local foundation for later deployment to **RamsesCode.dev**. No hosting account, domain, or public deployment has been configured. The next design pass can settle photography, storyboard, palette, and typography without restructuring the content or animation layers.
+
+## Motion, resume preview, and contact protection
+
+- **Fade and rise:** `ScrollReveal` (`src/components/animations/scroll-reveal.tsx`) staggers elements marked `data-reveal` into view once. It wraps the technologies, about, and contact sections.
+- **Project grid:** `ProjectGrid` (`src/components/projects/project-grid.tsx`) rises the cards in, scrubs each card's artwork from grayscale to color as it enters, and adds a small parallax drift to the artwork on desktop.
+- **Count-up:** `ExperienceEntries` counts plain numeric impact values (for example `143%`) up when they scroll into view. Ranges such as `1 → 7` stay as written.
+- **Resume preview:** `ResumeSection` embeds the PDF with a download button and a full-screen link. Replace `public/documents/Ramses_Sanchez_Resume.pdf` to update it. The PDF is public, so remove personal contact details you don't want visitors to see before deploying.
+- **Contact protection:** the destination address is set in `CONTACT_TO_EMAIL` only. Turnstile verifies each submission, and a hidden honeypot field catches simple bots. Without a site key and secret, the Turnstile check is skipped for local development. A site key without a secret fails closed.
+- **Environment variables:** copy `.env.example` to `.env.local`. `.env.local` currently holds Cloudflare's test keys, which always pass. Replace them with real keys in Vercel before deploying.

@@ -1,17 +1,18 @@
 :root {
   color-scheme: dark;
-  --color-background: #101113;
-  --color-surface: #161719;
-  --color-surface-raised: #1c1e20;
-  --color-text: #edeeeb;
+  --color-background: #0b0d10;
+  --color-surface: #13161a;
+  --color-surface-raised: #1a1e23;
+  --color-text: #edf2f0;
   --color-muted: #a0a3a3;
   --color-subtle: #929696;
   --color-border: #2c2e30;
   --color-border-subtle: #232527;
-  --color-accent: #b9cbb5;
-  --font-sans: Arial, Helvetica, sans-serif;
+  --color-accent: #5eead4;
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   --font-mono:
-    ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
   --page-width: 1280px;
   --page-gutter: clamp(22px, 5.4vw, 80px);
   --header-height: 82px;

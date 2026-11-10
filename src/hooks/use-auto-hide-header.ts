@@ -34,6 +34,9 @@ export function useAutoHideHeader(
       if (keepVisible || currentY < previousY) reveal();
       else if (currentY > previousY) header.dataset.hidden = "true";
 
+      // The pill condenses once the page has scrolled past the very top.
+      header.dataset.condensed = String(currentY > 16);
+
       previousY = currentY;
     };
 
@@ -42,6 +45,7 @@ export function useAutoHideHeader(
     };
 
     reveal();
+    update();
     window.addEventListener("scroll", handleScroll, { passive: true });
     header.addEventListener("focusin", reveal);
 

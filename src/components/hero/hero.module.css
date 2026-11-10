@@ -33,10 +33,18 @@
 .mediaControls {
   position: absolute;
   z-index: 3;
-  top: calc(var(--header-height) + 20px);
+  /* Vertically centered on the floating navigation pill (14px offset + 60px pill). */
+  top: 24px;
   right: var(--hero-gutter);
   display: flex;
   gap: 8px;
+}
+
+/* Below this width the pill reaches the gutter, so the controls tuck underneath it. */
+@media (max-width: 1279px) {
+  .mediaControls {
+    top: 88px;
+  }
 }
 .motionControl {
   width: 40px;

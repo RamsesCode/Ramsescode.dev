@@ -10,16 +10,16 @@ export function HeroOverlay() {
     <div className={styles.overlay} data-typing-group="hero">
       <p className={styles.openingComments}>
         <span>
-          <TypingText>// ideas</TypingText>
+          <TypingText>// frontend</TypingText>
         </span>
         <span>
-          <TypingText>// code</TypingText>
+          <TypingText>// backend</TypingText>
         </span>
         <span>
-          <TypingText>// build</TypingText>
+          <TypingText>// product</TypingText>
         </span>
         <span>
-          <TypingText>// repeat</TypingText>
+          <TypingText>// craft</TypingText>
         </span>
       </p>
       <div className={styles.introduction}>
@@ -31,7 +31,7 @@ export function HeroOverlay() {
             <TypingText>SOFTWARE ENGINEER</TypingText>
           </p>
           <p className={styles.statement}>
-            <TypingText>Turning ideas into real-world software experiences.</TypingText>
+            <TypingText>I design and build clear, reliable web applications.</TypingText>
           </p>
         </div>
         <HeroCodePanel />
@@ -40,10 +40,10 @@ export function HeroOverlay() {
       <div className={styles.bottomRow}>
         <p className={styles.closingComments}>
           <span>
-            <TypingText>// Better Software</TypingText>
+            <TypingText>// clear code</TypingText>
           </span>
           <span>
-            <TypingText>// A Brighter Tomorrow</TypingText>
+            <TypingText>// thoughtful interfaces</TypingText>
           </span>
         </p>
         <a

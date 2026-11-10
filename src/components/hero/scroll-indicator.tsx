@@ -10,7 +10,7 @@ export function ScrollIndicator() {
         </span>
       </span>
       <span>
-        <TypingText>SCROLL TO EXPLORE</TypingText>
+        <TypingText>VIEW PROJECTS</TypingText>
       </span>
     </a>
   );

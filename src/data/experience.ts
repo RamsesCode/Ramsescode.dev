@@ -43,7 +43,7 @@ export const experience: readonly Experience[] = [
       "Improved user-facing functionality with accessibility and usability in mind.",
     ],
     impact: {
-      value: "1 → 8",
+      value: "1 → 7",
       label: "languages supported",
       context: "Expanded from a single-language experience.",
       countFrom: 1,
@@ -52,7 +52,6 @@ export const experience: readonly Experience[] = [
         "English",
         "Spanish",
         "Chinese",
-        "Russian",
         "French",
         "Ukrainian",
         "Turkish",

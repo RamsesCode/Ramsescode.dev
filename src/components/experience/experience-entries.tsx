@@ -26,7 +26,7 @@ const buildEntries: ScrollSceneBuilder<HTMLOListElement> = ({ root }) => {
   });
 
   root.querySelectorAll<HTMLElement>("[data-impact-value]").forEach((value) => {
-    // Matches a plain number ("143%") or a range ending in a number ("1 → 8").
+    // Matches a plain number ("143%") or a range ending in a number ("1 → 7").
     const match = /^(.*?)(\d+)(%?)$/.exec(value.textContent?.trim() ?? "");
     if (!match) return;
 

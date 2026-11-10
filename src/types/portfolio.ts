@@ -49,7 +49,7 @@ export interface Experience {
     value: string;
     label: string;
     context: string;
-    /** Where the counter starts, for values such as "1 → 8" that begin above zero. */
+    /** Where the counter starts, for values such as "1 → 7" that begin above zero. */
     countFrom?: number;
     /** Seconds for the count-up. Defaults to 1.6. */
     countDuration?: number;

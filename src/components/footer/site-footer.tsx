@@ -16,7 +16,7 @@ export function SiteFooter() {
       </Container>
       <Container className="footer-bottom">
         <span>© {new Date().getFullYear()} Ramses Sanchez</span>
-        <span>Built with care. One commit at a time.</span>
+        <span>Built with Next.js and GSAP.</span>
         <span className="footer-domain">ramsescode.dev</span>
       </Container>
     </footer>

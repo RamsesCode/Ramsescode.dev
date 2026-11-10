@@ -51,11 +51,13 @@ export function TypingAnimations({ scopeId }: { scopeId: string }) {
         }
 
         const measure = () => tracks.forEach((track) => track.measure());
-        ScrollTrigger.addEventListener("refreshInit", measure);
+        // Refresh temporarily rewinds timelines. Paint masks only after their
+        // scroll positions have been restored, so completed headings stay visible.
+        ScrollTrigger.addEventListener("refresh", measure);
         ScrollTrigger.refresh();
 
         return () => {
-          ScrollTrigger.removeEventListener("refreshInit", measure);
+          ScrollTrigger.removeEventListener("refresh", measure);
           for (const timeline of timelines) {
             timeline.scrollTrigger?.kill();
             timeline.kill();

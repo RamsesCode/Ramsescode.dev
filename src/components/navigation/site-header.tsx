@@ -3,18 +3,17 @@
 import { useRef, useState } from "react";
 import { navigation } from "@/data/site";
 import { useAutoHideHeader } from "@/hooks/use-auto-hide-header";
-import { MobileNavigation } from "./mobile-navigation";
-import { ResumeLink } from "./resume-link";
+import { CommandPalette } from "./command-palette";
 import styles from "./navigation.module.css";
 
 export function SiteHeader() {
   const header = useRef<HTMLElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  useAutoHideHeader(header, menuOpen);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  useAutoHideHeader(header, paletteOpen);
 
   return (
-    <header className={styles.header} ref={header} data-menu-open={menuOpen}>
-      <div className={styles.inner}>
+    <header className={styles.header} ref={header}>
+      <div className={styles.pill}>
         <a
           href="#top"
           className={styles.wordmark}
@@ -31,9 +30,8 @@ export function SiteHeader() {
               {label}
             </a>
           ))}
-          <ResumeLink />
         </nav>
-        <MobileNavigation open={menuOpen} onOpenChange={setMenuOpen} />
+        <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
       </div>
     </header>
   );

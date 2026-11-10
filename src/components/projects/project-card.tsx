@@ -19,6 +19,17 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         <p className="project-description">
           <TypingText>{project.description}</TypingText>
         </p>
+        {project.role && <p className="project-role">{project.role}</p>}
+        {project.snippet && (
+          <figure className="project-snippet">
+            <figcaption>{project.snippet.file}</figcaption>
+            <pre tabIndex={0} aria-label={`Code excerpt from ${project.snippet.file}`}>
+              <code className={`language-${project.snippet.language}`}>
+                {project.snippet.code}
+              </code>
+            </pre>
+          </figure>
+        )}
         {project.technologies.length > 0 && (
           <ul className="tag-list" aria-label="Technologies">
             {project.technologies.map((technology) => (
@@ -53,9 +64,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           {project.status === "content-pending" && (
             <span className="project-pending">
               <span className="tiny-dot" />
-              {project.visual === "future"
-                ? "In the works"
-                : "Project details coming soon"}
+              Project details coming soon
             </span>
           )}
         </div>

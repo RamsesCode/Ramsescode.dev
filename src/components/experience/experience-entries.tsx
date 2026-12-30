@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { useScrollScene, type ScrollSceneBuilder } from "@/hooks/use-scroll-scene";
-import { gsap, ScrollTrigger } from "@/lib/animation/gsap";
+import { gsap } from "@/lib/animation/gsap";
 import styles from "./experience.module.css";
 
 const buildEntries: ScrollSceneBuilder<HTMLOListElement> = ({ root }) => {
@@ -25,6 +25,8 @@ const buildEntries: ScrollSceneBuilder<HTMLOListElement> = ({ root }) => {
     );
   });
 
+  if (!("IntersectionObserver" in window)) return;
+  const cleanups: Array<() => void> = [];
   root.querySelectorAll<HTMLElement>("[data-impact-value]").forEach((value) => {
     // Matches a plain number ("143%") or a range ending in a number ("1 → 7").
     const match = /^(.*?)(\d+)(%?)$/.exec(value.textContent?.trim() ?? "");
@@ -53,7 +55,7 @@ const buildEntries: ScrollSceneBuilder<HTMLOListElement> = ({ root }) => {
         gsap.set(item, { opacity: 0, x: -12 });
       });
     };
-    hideLanguages();
+    const original = value.textContent;
 
     const counter = { value: from };
     const count = gsap.fromTo(
@@ -74,24 +76,37 @@ const buildEntries: ScrollSceneBuilder<HTMLOListElement> = ({ root }) => {
       },
     );
 
-    // Counts again each time the figure is scrolled into view from above, and resets
-    // when the visitor scrolls back past it.
-    ScrollTrigger.create({
-      trigger: value,
-      start: "top 90%",
-      onEnter: () => {
-        hideLanguages();
-        showLanguages(from);
-        // progress(0).play() keeps onUpdate firing; restart() would suppress it.
-        count.progress(0).play();
+    // Observe the actual figure so mobile layout shifts cannot stale its trigger.
+    const observer = new IntersectionObserver(
+      ([record]) => {
+        if (record.isIntersecting) {
+          hideLanguages();
+          showLanguages(from);
+          value.textContent = `${prefix}${from}${suffix}`;
+          count.progress(0).play();
+        } else if (record.boundingClientRect.top > 0) {
+          count.pause(0);
+          hideLanguages();
+          value.textContent = `${prefix}${from}${suffix}`;
+        } else {
+          count.progress(1).pause();
+        }
       },
-      onLeaveBack: () => {
-        count.pause(0);
-        hideLanguages();
-        value.textContent = `${prefix}${from}${suffix}`;
-      },
+      { rootMargin: "0px 0px -48px" },
+    );
+    observer.observe(value);
+    cleanups.push(() => {
+      observer.disconnect();
+      value.textContent = original;
+      gsap.killTweensOf(languages);
+      languages.forEach((item) => {
+        delete item.dataset.revealed;
+        item.style.removeProperty("opacity");
+        item.style.removeProperty("transform");
+      });
     });
   });
+  return () => cleanups.forEach((cleanup) => cleanup());
 };
 
 export function ExperienceEntries({ children }: { children: ReactNode }) {
